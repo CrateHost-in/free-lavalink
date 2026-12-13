@@ -70,20 +70,6 @@
     "notes": "Public global Lavalink v4 node."
   },
   {
-    "id": "triniumhost",
-    "name": "TriniumHost",
-    "featured": false,
-    "region": "Global",
-    "host": "lavalink-v4.triniumhost.com",
-    "port": 443,
-    "password": "free",
-    "secure": true,
-    "version": "v4",
-    "providerUrl": "https://github.com/DarrenOfficial/lavalink-list",
-    "maintainer": "TriniumHost",
-    "notes": "Public Lavalink v4 node hosted by TriniumHost."
-  },
-  {
     "id": "vinster-in",
     "name": "Vinster (India)",
     "featured": false,
