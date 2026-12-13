@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "free-lavalink",
+  "account_id": "df6a345a1a0110391a3979187128f604",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-11-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "free-lavalink.cratehost.in",
+      "custom_domain": true
+    }
+  ]
+}
