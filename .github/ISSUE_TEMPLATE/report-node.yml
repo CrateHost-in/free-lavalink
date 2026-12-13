@@ -1,0 +1,31 @@
+name: Report Offline or Abused Node
+description: Report a public Lavalink node that has been offline or is misbehaving
+title: "[Node Report]: "
+labels: ["node-report"]
+body:
+  - type: input
+    id: node_id
+    attributes:
+      label: Node ID / Filename
+      description: e.g. nodes/example.md
+      placeholder: example-node
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Issue Type
+      options:
+        - Offline / Unreachable
+        - Wrong Password / 401
+        - Rate-limited / Broken Sources
+        - Abuse / Unsafe Host
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Error logs or status screenshot if available
+    validations:
+      required: true

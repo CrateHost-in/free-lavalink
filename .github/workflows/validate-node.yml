@@ -1,0 +1,76 @@
+name: Validate Node PR
+
+on:
+  pull_request:
+    paths:
+      - "nodes/*.md"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install gray-matter
+        run: npm install --no-save gray-matter
+
+      - name: Validate .md frontmatter & probe /v4/info
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const matter = require("gray-matter");
+
+          const BLOCKED_HOST = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0|::1)/i;
+          const REQUIRED = ["id", "name", "region", "host", "port", "password", "secure", "version", "providerUrl"];
+
+          async function run() {
+            const files = fs.readdirSync("nodes").filter(f => f.endsWith(".md"));
+            if (files.length === 0) throw new Error("No .md files in nodes/");
+
+            const seenIds = new Set();
+            for (const file of files) {
+              const raw = fs.readFileSync(path.join("nodes", file), "utf8");
+              const { data } = matter(raw);
+
+              for (const key of REQUIRED) {
+                if (data[key] === undefined || data[key] === null || data[key] === "") {
+                  throw new Error(`${file}: missing required field "${key}"`);
+                }
+              }
+              if (seenIds.has(data.id)) {
+                throw new Error(`${file}: duplicate id "${data.id}"`);
+              }
+              seenIds.add(data.id);
+
+              if (BLOCKED_HOST.test(String(data.host))) {
+                throw new Error(`${file}: blocked private/local host "${data.host}"`);
+              }
+
+              const proto = data.secure ? "https" : "http";
+              const portPart = (data.secure && data.port === 443) || (!data.secure && data.port === 80) ? "" : `:${data.port}`;
+              const url = `${proto}://${data.host}${portPart}/v4/info`;
+
+              try {
+                const res = await fetch(url, {
+                  headers: { Authorization: String(data.password) },
+                  signal: AbortSignal.timeout(8000),
+                });
+                console.log(`${file}: ${url} -> HTTP ${res.status}`);
+                if (!res.ok) {
+                  console.warn(`Warning: ${file} returned HTTP ${res.status}`);
+                }
+              } catch (err) {
+                console.warn(`Warning: ${file} probe failed (${err.message})`);
+              }
+            }
+            console.log(`Validated ${files.length} node files.`);
+          }
+          run().catch(err => { console.error(err); process.exit(1); });
+          '
