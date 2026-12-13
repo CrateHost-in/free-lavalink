@@ -1,20 +1,24 @@
 # CrateHost Free Lavalink — Open-Source Public Node Directory
 
-> Live status monitor and community PR-driven directory of free public Lavalink v4 nodes for Discord music bots, maintained by CrateHost (https://cratehost.in).
+> Live status monitor, documentation, and community PR-driven directory of free public Lavalink v4 nodes for Discord music bots, maintained by CrateHost (https://cratehost.in).
+
+## Documentation & Pages
+- Overview & All Nodes: https://free-lavalink.cratehost.in
+- SSL Nodes (Port 443): https://free-lavalink.cratehost.in/ssl
+- Non-SSL Nodes (HTTP/WS): https://free-lavalink.cratehost.in/non-ssl
+- REST API Docs: https://free-lavalink.cratehost.in/rest-api
+- FAQ & Troubleshooting: https://free-lavalink.cratehost.in/faq
+- Submit a Node (PR Guide): https://free-lavalink.cratehost.in/submit
 
 ## Live Endpoints
-- Web Directory: https://free-lavalink.cratehost.in
 - Live JSON API: https://free-lavalink.cratehost.in/api/nodes
-- GitHub Repository (PR Submissions): https://github.com/CrateHost-in/free-lavalink
+- GitHub Repository: https://github.com/CrateHost-in/free-lavalink
 
 ## Official CrateHost Free Node
 - Host: lavalink-free.cratehost.in
 - Port: 443 (SSL / secure: true)
 - Password: https://cratehost.in
 - Version: Lavalink v4
-
-## Supported Clients
-Copy-paste configs are provided on the page for Shoukaku / Kazagumo, Poru / Erela.js, Wavelink (Python), and raw JSON.
 
 ## Related CrateHost Resources
 - Managed Lavalink Hosting: https://cratehost.in/lavalink
