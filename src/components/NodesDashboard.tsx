@@ -18,7 +18,7 @@ import type { NodeSeed, PublicLavalinkNode } from "@/lib/nodes";
 
 type SnippetTab = "shoukaku" | "poru" | "wavelink" | "json";
 
-const REPO_URL = "https://github.com/VexaNode-Dev/free-lavalink";
+const REPO_URL = "https://github.com/CrateHost-in/free-lavalink";
 
 function formatUptime(ms: number | null): string {
   if (!ms || ms <= 0) return "—";
